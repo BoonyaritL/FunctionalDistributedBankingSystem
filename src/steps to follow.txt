@@ -1,0 +1,24 @@
+Steps to follow to run on single machine :-
+
+1. Compile all files (or run within NetBeans):
+   javac -cp . interfaces/*.java
+   javac -cp . server/*.java
+   javac -cp . client/*.java
+
+2. Run Server (It will start RMI registry automatically):
+   java server.Bank
+   (Or in NetBeans: Right-click server.Bank -> Run File)
+
+3. Run Client:
+   java client.ATM localhost 7777 login user1 pass1
+   (Or in NetBeans: Right-click client.ATM -> Run File. It uses default args if none provided)
+
+Other Commands:
+   java client.ATM localhost 7777 deposit <accountNum> <amount> <sessionID>
+   java client.ATM localhost 7777 withdraw <accountNum> <amount> <sessionID>
+   java client.ATM localhost 7777 statement <accountNum> <startDate> <endDate> <sessionID>
+   java client.ATM localhost 7777 inquiry <accountNum> <sessionID>
+
+Note: 
+- You do NOT need to run 'rmiregistry' manually anymore.
+- You do NOT need java.security.policy anymore.
